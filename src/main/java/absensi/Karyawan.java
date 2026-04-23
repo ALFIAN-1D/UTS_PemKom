@@ -13,25 +13,27 @@ public class Karyawan {
     private String uidRfid;
     private String idKaryawan;
     private String namaLengkap;
-    private String departemen;
+    private String jabatan;
+    private String no_hp;
 
     public Karyawan(){
         
     }
     
-    public Karyawan(String uidRfid, String idKaryawan, String namaLengkap, String departemen) {
+    public Karyawan(String uidRfid, String idKaryawan, String namaLengkap, String jabatan) {
         this.uidRfid = uidRfid;
         this.idKaryawan = idKaryawan;
         this.namaLengkap = namaLengkap;
-        this.departemen = departemen;
+        this.jabatan = jabatan;
+        this.no_hp = no_hp;
     }
 
-    public String getDepartemen() {
-        return departemen;
+    public String getJabatan() {
+        return jabatan;
     }
 
-    public void setDepartemen(String departemen) {
-        this.departemen = departemen;
+    public void setJabatan(String departemen) {
+        this.jabatan = jabatan;
     }
 
     public String getUidRfid() {
@@ -57,6 +59,14 @@ public class Karyawan {
     public void setNamaLengkap(String namaLengkap) {
         this.namaLengkap = namaLengkap;
     }
+    
+    public String getNo_Hp(String no_hp) {
+        return no_hp;
+    }
+    
+    public void setNo_Hp(String no_hp) {
+        this.setNo_Hp(no_hp);
+    }
 
     @Override
     public String toString() {
@@ -64,9 +74,9 @@ public class Karyawan {
                 "uidRfid=" + uidRfid + 
                 ", idKaryawan=" + idKaryawan + 
                 ", namaLengkap=" + namaLengkap + 
-                ", departemen=" + departemen + '}';
+                ", jabatan=" + jabatan + 
+                ", no_hp=" + no_hp + '}';
     }
     
     
-
 }

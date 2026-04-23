@@ -15,7 +15,8 @@ public class Mainapp {
         k.setUidRfid("12345678");
         k.setIdKaryawan("321");
         k.setNamaLengkap("Deka"); 
-        k.setDepartemen("Ahli Gizi"); 
+        k.setJabatan("Ahli Gizi"); 
+        k.setNo_Hp("081340904818");
         
 //        String data = k.toString();
         System.err.println(k.toString());
