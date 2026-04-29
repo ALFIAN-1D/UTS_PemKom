@@ -32,7 +32,7 @@ public class Karyawan {
         return jabatan;
     }
 
-    public void setJabatan(String departemen) {
+    public void setJabatan(String jabatan) {
         this.jabatan = jabatan;
     }
 
@@ -65,7 +65,7 @@ public class Karyawan {
     }
     
     public void setNo_Hp(String no_hp) {
-        this.setNo_Hp(no_hp);
+        this.no_hp = no_hp;
     }
 
     @Override
