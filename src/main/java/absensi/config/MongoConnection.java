@@ -3,49 +3,35 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package absensi.config;
+import com.mongodb.MongoClientSettings;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
+import org.bson.codecs.configuration.CodecRegistries;
+import org.bson.codecs.configuration.CodecRegistry;
+import org.bson.codecs.pojo.PojoCodecProvider;
 
-/**
- *
- * @author Lenovo
- */
+
 
 public class MongoConnection {
+    private static MongoClient mongoClient;
+    private static final String DATABASE_NAME = "sppg_database";
 
-    private static MongoDatabase database;
-
-    public static MongoDatabase connect() {
-
-        try {
-
-            MongoClient client =
-                MongoClients.create(
-                    "mongodb://localhost:27017"
-                );
-
-            database =
-                client.getDatabase("db_absensi");
-
-            System.out.println(
-              "Koneksi MongoDB berhasil"
+    public static MongoDatabase getDatabase() {
+        if (mongoClient == null) {
+            // Konfigurasi CodecRegistry untuk pemetaan POJO otomatis (Standard Industry)
+            CodecRegistry pojoCodecRegistry = CodecRegistries.fromRegistries(
+                MongoClientSettings.getDefaultCodecRegistry(),
+                CodecRegistries.fromProviders(PojoCodecProvider.builder().automatic(true).build())
             );
 
+            // Inisiasi koneksi ke MongoDB Localhost (Driver 5.0.0)
+            mongoClient = MongoClients.create("mongodb://localhost:27017");
+            
+            // Mengembalikan database dengan registry yang sudah dikonfigurasi
+            return mongoClient.getDatabase(DATABASE_NAME).withCodecRegistry(pojoCodecRegistry);
         }
-
-        catch(Exception e){
-
-            System.out.println(
-             "Koneksi gagal: " +
-             e.getMessage()
-            );
-
-        }
-
-        return database;
-
+        return mongoClient.getDatabase(DATABASE_NAME);
     }
-
 }
 
