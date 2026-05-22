@@ -15,6 +15,8 @@ import org.bson.codecs.pojo.PojoCodecProvider;
 
 public class MongoConnection {
     private static MongoClient mongoClient;
+    private static MongoDatabase database; 
+
     private static final String DATABASE_NAME = "sppg_database";
 
     public static MongoDatabase getDatabase() {
@@ -25,13 +27,18 @@ public class MongoConnection {
                 CodecRegistries.fromProviders(PojoCodecProvider.builder().automatic(true).build())
             );
 
-            // Inisiasi koneksi ke MongoDB Localhost (Driver 5.0.0)
+            // Inisiasi koneksi ke MongoDB Localhost (Driver 5.1.0)
             mongoClient = MongoClients.create("mongodb://localhost:27017");
             
             // Mengembalikan database dengan registry yang sudah dikonfigurasi
-            return mongoClient.getDatabase(DATABASE_NAME).withCodecRegistry(pojoCodecRegistry);
+            database =
+                mongoClient
+                .getDatabase(DATABASE_NAME)
+                .withCodecRegistry(pojoCodecRegistry);
+
+            System.out.println("Koneksi MongoDB berhasil");
         }
-        return mongoClient.getDatabase(DATABASE_NAME);
+        return database;
     }
 }
 

@@ -1,4 +1,4 @@
-    /*
+/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
@@ -6,12 +6,13 @@ package gui;
 
 import absensi.Karyawan;
 import services.KaryawanService;
+
 /**
  *
  * @author aurel
  */
 public class Admin extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Admin.class.getName());
 
     /**
@@ -19,8 +20,10 @@ public class Admin extends javax.swing.JFrame {
      */
     public Admin() {
         initComponents();
-        
-        showData(""); //tampilkan seluruh data karyawan  
+
+        btnSave.setEnabled(true);
+
+        showData("");
     }
 
     /**
@@ -303,19 +306,20 @@ public class Admin extends javax.swing.JFrame {
     public static javax.swing.JTextField txtUID;
     // End of variables declaration//GEN-END:variables
 
-  public static void showData(String key) {
-    KaryawanService K = new KaryawanService();
-    K.tampilKaryawan(jPanel4, key);
-}
+    public static void showData(String key) {
+        KaryawanService K = new KaryawanService();
+        K.tampilKaryawan(jPanel4, key);
+    }
+
     private void refresAll() {
         showData("");
         txtUID.setText("");
         txtID.setText("");
         txtNama.setText("");
-        txtKRJabatan.setSelectedIndex(0); 
-        btnUpdate.setEnabled(false); 
+        txtKRJabatan.setSelectedIndex(0);
+        btnUpdate.setEnabled(false);
+        btnSave.setEnabled(true); 
+        txtID.setEnabled(true);
         txtUID.requestFocus();
-
-
-}
+    }
 }

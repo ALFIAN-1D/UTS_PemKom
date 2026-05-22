@@ -16,7 +16,7 @@ public class TesKoneksi {
         try {
             System.out.println("Sedang mencoba menghubungkan ke database...");
             
-            // 1. Memanggil koneksi melalui MongoManager
+            // 1. Memanggil koneksi melalui Mongo Connection
             MongoDatabase database = MongoConnection.getDatabase();
             
             // 2. Melakukan perintah "ping" untuk verifikasi koneksi ke server

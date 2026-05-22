@@ -14,7 +14,7 @@ public class Karyawan {
     private String idKaryawan;
     private String namaLengkap;
     private String jabatan;
-    private String no_hp;
+    
 
     public Karyawan(){
         
@@ -25,7 +25,7 @@ public class Karyawan {
         this.idKaryawan = idKaryawan;
         this.namaLengkap = namaLengkap;
         this.jabatan = jabatan;
-        this.no_hp = no_hp;
+        
     }
 
     public String getJabatan() {
@@ -60,22 +60,13 @@ public class Karyawan {
         this.namaLengkap = namaLengkap;
     }
     
-    public String getNo_Hp(String no_hp) {
-        return no_hp;
-    }
-    
-    public void setNo_Hp(String no_hp) {
-        this.no_hp = no_hp;
-    }
-
     @Override
     public String toString() {
         return "Karyawan{" + 
                 "uidRfid=" + uidRfid + 
                 ", idKaryawan=" + idKaryawan + 
                 ", namaLengkap=" + namaLengkap + 
-                ", jabatan=" + jabatan + 
-                ", no_hp=" + no_hp + '}';
+                ", jabatan=" + jabatan +  '}';
     }
     
     
